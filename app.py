@@ -46,6 +46,10 @@ def read_root():
 async def generate_resume(request: ResumeRequest):
     try:
         # 构建提示词
+        education_str = "\n".join([f"- {edu.get('institution')}, {edu.get('degree')}, {edu.get('years')}" for edu in request.education])
+        experience_str = "\n".join([f"- {exp.get('company')}, {exp.get('position')}, {exp.get('years')}\n  职责：{exp.get('description')}" for exp in request.experience])
+        skills_str = "\n".join([f"- {skill}" for skill in request.skills])
+        
         prompt = f"""请根据以下信息生成一份专业的个人简历：
 
 姓名：{request.name}
@@ -53,13 +57,13 @@ async def generate_resume(request: ResumeRequest):
 电话：{request.phone}
 
 教育背景：
-{"\n".join([f"- {edu.get('institution')}, {edu.get('degree')}, {edu.get('years')}" for edu in request.education])}
+{education_str}
 
 工作经验：
-{"\n".join([f"- {exp.get('company')}, {exp.get('position')}, {exp.get('years')}\n  职责：{exp.get('description')}" for exp in request.experience])}
+{experience_str}
 
 技能：
-{"\n".join([f"- {skill}" for skill in request.skills])}
+{skills_str}
 
 求职目标：{request.objective}
 
