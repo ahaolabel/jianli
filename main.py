@@ -5,8 +5,8 @@ if __name__ == "__main__":
     from app.config import settings
     
     uvicorn.run(
-        "main:app",
+        "app.main:app",
         host=settings.host,
         port=settings.port,
-        reload=True
+        reload=False
     )

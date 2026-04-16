@@ -2,4 +2,4 @@ fastapi
 uvicorn
 pydantic-settings
 python-dotenv
-httpx
+requests

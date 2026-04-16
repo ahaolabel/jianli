@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     
     # 服务器配置
     host: str = "0.0.0.0"
-    port: int = 8000
+    port: int = 8001
 
 # 创建全局配置实例
 settings = Settings()
