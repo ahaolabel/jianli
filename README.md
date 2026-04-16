@@ -1,11 +1,12 @@
-# 个人简历生成器
+# 简历优化系统
 
-一个基于FastAPI和DeepSeek API的个人简历生成器，能够根据用户输入的信息生成专业的个人简历。
+一个基于FastAPI和DeepSeek API的简历优化系统，能够分析简历与职位描述的匹配情况，提供优化建议并生成优化后的简历。
 
 ## 功能特性
 
-- 接收用户输入的个人信息、教育背景、工作经验、技能等
-- 调用DeepSeek API生成专业的简历内容
+- 支持用户输入简历内容和职位描述（JD）
+- 分析简历与JD的匹配情况，输出匹配亮点、主要缺口和具体优化建议
+- 根据分析结果生成优化后的简历
 - 提供RESTful API接口
 - 支持Docker部署
 
@@ -34,8 +35,8 @@
 
 3. 构建并运行Docker容器
    ```bash
-   docker build -t resume-generator .
-   docker run -d -p 8000:8000 --env-file .env resume-generator
+   docker build -t resume-optimizer .
+   docker run -d -p 8000:8000 --env-file .env resume-optimizer
    ```
 
 ### 方法二：本地运行
@@ -71,40 +72,48 @@
 
 ## API端点
 
-### POST /api/generate-resume
+### POST /api/analyze-resume
 
-生成个人简历
+分析简历与职位描述的匹配情况
 
 **请求体**：
 ```json
 {
-  "name": "张三",
-  "email": "zhangsan@example.com",
-  "phone": "13800138000",
-  "education": [
-    {
-      "institution": "北京大学",
-      "degree": "计算机科学硕士",
-      "years": "2018-2021"
-    }
-  ],
-  "experience": [
-    {
-      "company": "腾讯科技",
-      "position": "软件工程师",
-      "years": "2021-至今",
-      "description": "负责后端服务开发，参与多个核心项目的架构设计和实现"
-    }
-  ],
-  "skills": ["Python", "Java", "Docker", "Kubernetes"],
-  "objective": "寻求一份挑战自我的软件工程师职位"
+  "resume_content": "# 张三\n\n## 个人信息\n- 邮箱：zhangsan@example.com\n- 电话：13800138000\n\n## 教育背景\n- 北京大学，计算机科学硕士，2018-2021\n\n## 工作经验\n- 腾讯科技，软件工程师，2021-至今\n  职责：负责后端服务开发，参与多个核心项目的架构设计和实现\n\n## 技能\n- Python\n- Java\n- Docker\n- Kubernetes",
+  "job_description": "我们正在寻找一位有经验的软件工程师，负责后端服务的开发和维护。要求：\n1. 计算机相关专业本科及以上学历\n2. 3年以上后端开发经验\n3. 熟悉Python、Java等编程语言\n4. 熟悉Docker、Kubernetes等容器技术\n5. 有微服务架构经验者优先"
 }
 ```
 
 **响应**：
 ```json
 {
-  "resume": "# 张三\n\n## 个人信息\n- 邮箱：zhangsan@example.com\n- 电话：13800138000\n\n## 求职目标\n寻求一份挑战自我的软件工程师职位\n\n## 教育背景\n- 北京大学，计算机科学硕士，2018-2021\n\n## 工作经验\n- 腾讯科技，软件工程师，2021-至今\n  职责：负责后端服务开发，参与多个核心项目的架构设计和实现\n\n## 技能\n- Python\n- Java\n- Docker\n- Kubernetes"
+  "matching_highlights": ["计算机科学硕士学历符合要求", "有软件工程师工作经验", "熟悉Python、Java等编程语言", "熟悉Docker、Kubernetes等容器技术"],
+  "key_gaps": ["未提及微服务架构经验", "工作经验年限未明确说明"],
+  "optimization_suggestions": ["添加微服务架构相关经验", "明确说明工作经验年限", "突出与职位相关的技术栈"]
+}
+```
+
+### POST /api/optimize-resume
+
+生成优化后的简历
+
+**请求体**：
+```json
+{
+  "resume_content": "# 张三\n\n## 个人信息\n- 邮箱：zhangsan@example.com\n- 电话：13800138000\n\n## 教育背景\n- 北京大学，计算机科学硕士，2018-2021\n\n## 工作经验\n- 腾讯科技，软件工程师，2021-至今\n  职责：负责后端服务开发，参与多个核心项目的架构设计和实现\n\n## 技能\n- Python\n- Java\n- Docker\n- Kubernetes",
+  "job_description": "我们正在寻找一位有经验的软件工程师，负责后端服务的开发和维护。要求：\n1. 计算机相关专业本科及以上学历\n2. 3年以上后端开发经验\n3. 熟悉Python、Java等编程语言\n4. 熟悉Docker、Kubernetes等容器技术\n5. 有微服务架构经验者优先",
+  "analysis_result": {
+    "matching_highlights": ["计算机科学硕士学历符合要求", "有软件工程师工作经验", "熟悉Python、Java等编程语言", "熟悉Docker、Kubernetes等容器技术"],
+    "key_gaps": ["未提及微服务架构经验", "工作经验年限未明确说明"],
+    "optimization_suggestions": ["添加微服务架构相关经验", "明确说明工作经验年限", "突出与职位相关的技术栈"]
+  }
+}
+```
+
+**响应**：
+```json
+{
+  "optimized_resume": "# 张三\n\n## 个人信息\n- 邮箱：zhangsan@example.com\n- 电话：13800138000\n\n## 求职目标\n寻求软件工程师职位，专注于后端服务开发和维护\n\n## 教育背景\n- 北京大学，计算机科学硕士，2018-2021\n\n## 工作经验\n- 腾讯科技，软件工程师，2021-至今（3年+经验）\n  职责：负责后端服务开发，参与多个核心项目的架构设计和实现，使用微服务架构进行系统设计和开发\n\n## 技能\n- 编程语言：Python、Java\n- 容器技术：Docker、Kubernetes\n- 架构设计：微服务架构\n\n## 项目经验\n- 参与开发和维护多个核心后端服务，使用微服务架构提高系统可扩展性和可靠性\n- 使用Docker和Kubernetes进行容器化部署和管理"
 }
 ```
 
@@ -123,5 +132,5 @@
 ## 注意事项
 
 - 请确保你的DeepSeek API Key有效且有足够的调用额度
-- 生成简历的质量取决于输入信息的完整性和准确性
-- 建议提供详细的教育背景和工作经验信息以获得更好的简历效果
+- 分析和优化结果的质量取决于输入简历和职位描述的完整性和准确性
+- 建议提供详细的简历内容和职位描述以获得更好的分析结果
