@@ -17,6 +17,26 @@
 - DeepSeek API
 - Docker
 
+## 项目结构
+
+```
+jianli/
+├── app/                 # 应用主目录
+│   ├── __init__.py      # 包初始化文件
+│   ├── config.py        # 应用配置
+│   ├── schemas.py       # 数据模型
+│   ├── services.py      # 业务逻辑
+│   ├── routes.py        # API路由
+│   └── main.py          # 应用入口
+├── main.py              # 启动文件
+├── requirements.txt     # 依赖文件
+├── Dockerfile           # Docker配置
+├── .env                 # 环境变量
+├── .env.example         # 环境变量示例
+├── .gitignore           # Git忽略文件
+└── README.md            # 项目文档
+```
+
 ## 安装与运行
 
 ### 方法一：使用Docker
@@ -60,7 +80,9 @@
 
 4. 启动应用
    ```bash
-   uvicorn app:app --host 0.0.0.0 --port 8000
+   python main.py
+   # 或
+   uvicorn app.main:app --host 0.0.0.0 --port 8000
    ```
 
 ## API文档
